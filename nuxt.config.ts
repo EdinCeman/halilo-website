@@ -9,11 +9,16 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // No separate _payload.json files — avoids 404s on prerendered-route prefetch
+  // and keeps client navigation self-contained for this small content site.
+  experimental: {
+    payloadExtraction: false,
+  },
   runtimeConfig: {
     public: {
       // Canonical production origin (no trailing slash). Override per-env with
-      // NUXT_PUBLIC_SITE_URL (e.g. when a custom domain is added).
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://halilo-website.vercel.app',
+      // NUXT_PUBLIC_SITE_URL if the domain changes.
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://halilo.si',
     },
   },
   fonts: {
