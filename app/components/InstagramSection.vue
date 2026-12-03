@@ -19,15 +19,7 @@ const titleText = computed(() => props.title ?? t.value.igTitle)
 const handleText = computed(() => props.handle ?? '@halilo_catering')
 const linkHref = computed(() => props.href ?? 'https://www.instagram.com/halilo_catering')
 
-const defaultSlides: Slide[] = [
-  { src: '/design/poolside-corner.webp', alt: 'Poolside food corner' },
-  { src: '/design/dessert-table.webp', alt: 'Dessert table' },
-  { src: '/design/buffet-setup.webp', alt: 'Buffet setup' },
-  { src: '/design/plated-service.webp', alt: 'Plated service' },
-  { src: '/design/grill-station.webp', alt: 'Grill station' },
-]
-
-const items = computed<Slide[]>(() => props.slides ?? defaultSlides)
+const items = computed<Slide[]>(() => props.slides ?? t.value.instagram)
 </script>
 
 <template>

@@ -31,6 +31,8 @@ export const TYPE = {
   event: 'event',
   testimonial: 'testimonial',
   menu: 'menu',
+  galleryImage: 'galleryImage',
+  instagramPhoto: 'instagramPhoto',
 } as const
 
 export type ScalarType = 'Symbol' | 'Text'

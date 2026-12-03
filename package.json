@@ -10,7 +10,8 @@
     "postinstall": "nuxt prepare",
     "cf:setup": "tsx scripts/contentful-setup.ts",
     "cf:apikey": "tsx scripts/contentful-apikey.ts",
-    "cf:seed": "tsx scripts/contentful-seed.ts"
+    "cf:seed": "tsx scripts/contentful-seed.ts",
+    "cf:media": "tsx scripts/contentful-seed-media.ts"
   },
   "dependencies": {
     "@nuxt/fonts": "^0.14.0",

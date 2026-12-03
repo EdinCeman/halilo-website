@@ -35,6 +35,11 @@ export interface Menu {
   tags?: string[]
 }
 
+export interface Photo {
+  src: string
+  alt: string
+}
+
 export interface Copy {
   navServices: string
   navRefs: string
@@ -91,6 +96,8 @@ export interface Copy {
   quotes: Quote[]
   menus: Menu[]
   serviceOptions: string[]
+  gallery: Photo[]
+  instagram: Photo[]
 }
 
 export const copy: Record<Lang, Copy> = {
@@ -120,7 +127,7 @@ export const copy: Record<Lang, Copy> = {
       'Every menu is a starting point — we adapt courses, portions and pricing to your event, dietary needs and the season.',
     menusPagePrev: 'Previous',
     menusPageNext: 'Next',
-    menusCourseHeading: 'On the menu',
+    menusCourseHeading: 'Offer',
     refsKicker: 'References',
     refsTitle: 'What we have already served',
     refsBody:
@@ -324,6 +331,20 @@ export const copy: Record<Lang, Copy> = {
         tags: ['Kids'],
       },
     ],
+    gallery: [
+      { src: '/design/poolside-corner.webp', alt: 'Poolside food corner' },
+      { src: '/design/plated-service.webp', alt: 'Plated service' },
+      { src: '/design/dessert-table.webp', alt: 'Dessert table' },
+      { src: '/design/grill-station.webp', alt: 'Grill station' },
+      { src: '/design/buffet-setup.webp', alt: 'Buffet setup' },
+    ],
+    instagram: [
+      { src: '/design/poolside-corner.webp', alt: 'Poolside food corner' },
+      { src: '/design/dessert-table.webp', alt: 'Dessert table' },
+      { src: '/design/buffet-setup.webp', alt: 'Buffet setup' },
+      { src: '/design/plated-service.webp', alt: 'Plated service' },
+      { src: '/design/grill-station.webp', alt: 'Grill station' },
+    ],
   },
   si: {
     navServices: 'Storitve',
@@ -351,7 +372,7 @@ export const copy: Record<Lang, Copy> = {
       'Vsak meni je izhodišče — jedi, količine in cene prilagodimo dogodku, prehranskim željam in letnemu času.',
     menusPagePrev: 'Nazaj',
     menusPageNext: 'Naprej',
-    menusCourseHeading: 'Na jedilniku',
+    menusCourseHeading: 'Ponudba',
     refsKicker: 'Reference',
     refsTitle: 'Kar smo že postregli',
     refsBody: 'Izbor z nedavnih dogodkov — zasebne vile, podjetja in praznovanja po obali.',
@@ -556,6 +577,20 @@ export const copy: Record<Lang, Copy> = {
         ],
         tags: ['Otroci'],
       },
+    ],
+    gallery: [
+      { src: '/design/poolside-corner.webp', alt: 'Kotiček s hrano ob bazenu' },
+      { src: '/design/plated-service.webp', alt: 'Krožnična strežba' },
+      { src: '/design/dessert-table.webp', alt: 'Sladka miza' },
+      { src: '/design/grill-station.webp', alt: 'Postaja z žarom' },
+      { src: '/design/buffet-setup.webp', alt: 'Postavitev bifeja' },
+    ],
+    instagram: [
+      { src: '/design/poolside-corner.webp', alt: 'Kotiček s hrano ob bazenu' },
+      { src: '/design/dessert-table.webp', alt: 'Sladka miza' },
+      { src: '/design/buffet-setup.webp', alt: 'Postavitev bifeja' },
+      { src: '/design/plated-service.webp', alt: 'Krožnična strežba' },
+      { src: '/design/grill-station.webp', alt: 'Postaja z žarom' },
     ],
   },
 }

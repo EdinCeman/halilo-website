@@ -57,13 +57,26 @@ async function loadSiteContent(): Promise<SiteContent | null> {
   const collection = (type: string) =>
     client.withAllLocales.getEntries({ content_type: type, order: ['fields.order'] as any, limit: 200 })
 
-  const [services, steps, events, testimonials, menus] = await Promise.all([
+  const [services, steps, events, testimonials, menus, galleryImgs, instaPhotos] = await Promise.all([
     collection(TYPE.service),
     collection(TYPE.step),
     collection(TYPE.event),
     collection(TYPE.testimonial),
     collection(TYPE.menu),
+    collection(TYPE.galleryImage),
+    collection(TYPE.instagramPhoto),
   ])
+
+  const assetUrl = (field: LocalizedField, code: string): string => {
+    const img = loc<any>(field, code)
+    const fileField = img?.fields?.file
+    if (!fileField) return ''
+    // The linked asset's `file` may be locale-keyed (all-locales fetch) or flat.
+    const file = fileField.url ? fileField : loc<any>(fileField, code)
+    const u = file?.url
+    if (!u) return ''
+    return u.startsWith('//') ? `https:${u}` : u
+  }
 
   for (const lang of LANGS) {
     const code = LOCALE_BY_LANG[lang]
@@ -96,8 +109,7 @@ async function loadSiteContent(): Promise<SiteContent | null> {
     if (quoteItems.length) assign(lang, 'quotes', quoteItems)
 
     const menuItems: Menu[] = menus.items.map((it: any) => {
-      const imageField = loc<any>(it.fields.image, code)
-      const imageUrl = imageField?.fields?.file?.url
+      const imageUrl = assetUrl(it.fields.image, code)
       const menu: Menu = {
         slug: loc<string>(it.fields.slug, code),
         title: loc<string>(it.fields.title, code) ?? '',
@@ -106,10 +118,19 @@ async function loadSiteContent(): Promise<SiteContent | null> {
         courses: loc<string[]>(it.fields.courses, code) ?? [],
         tags: loc<string[]>(it.fields.tags, code),
       }
-      if (imageUrl) menu.image = imageUrl.startsWith('//') ? `https:${imageUrl}` : imageUrl
+      if (imageUrl) menu.image = imageUrl
       return menu
     })
     if (menuItems.length) assign(lang, 'menus', menuItems)
+
+    const toPhotos = (res: any) =>
+      res.items
+        .map((it: any) => ({ src: assetUrl(it.fields.image, code), alt: loc<string>(it.fields.alt, code) ?? '' }))
+        .filter((p: { src: string }) => p.src)
+    const galleryItems = toPhotos(galleryImgs)
+    if (galleryItems.length) assign(lang, 'gallery', galleryItems)
+    const instaItems = toPhotos(instaPhotos)
+    if (instaItems.length) assign(lang, 'instagram', instaItems)
   }
 
   return out

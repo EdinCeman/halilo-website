@@ -33,8 +33,8 @@ const list = (id: string, o: FieldOpts = {}) => ({
   id, name: label(id), type: 'Array', localized: o.localized ?? true, items: { type: 'Symbol' },
 })
 const int = (id: string) => ({ id, name: label(id), type: 'Integer', localized: false })
-const assetLink = (id: string) => ({
-  id, name: label(id), type: 'Link', linkType: 'Asset', localized: true, required: false,
+const assetLink = (id: string, o: FieldOpts = {}) => ({
+  id, name: label(id), type: 'Link', linkType: 'Asset', localized: o.localized ?? true, required: o.required ?? false,
 })
 
 const contentTypes = [
@@ -72,6 +72,14 @@ const contentTypes = [
       sym('slug', { localized: false }), sym('title', { required: true }), sym('subtitle'),
       txt('description'), list('courses'), list('tags'), assetLink('image'), int('order'),
     ],
+  },
+  {
+    id: TYPE.galleryImage, name: 'Gallery image', displayField: 'alt',
+    fields: [sym('alt'), assetLink('image', { required: true, localized: false }), int('order')],
+  },
+  {
+    id: TYPE.instagramPhoto, name: 'Instagram photo', displayField: 'alt',
+    fields: [sym('alt'), assetLink('image', { required: true, localized: false }), int('order')],
   },
 ]
 

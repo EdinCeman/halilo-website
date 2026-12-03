@@ -25,15 +25,7 @@ const kickerText = computed(() => props.kicker ?? t.value.refsKicker)
 const titleText = computed(() => props.title ?? t.value.refsTitle)
 const bodyText = computed(() => props.body ?? t.value.refsBody)
 
-const defaultGallery: GalleryItem[] = [
-  { src: '/design/poolside-corner.webp', alt: 'Poolside food corner' },
-  { src: '/design/plated-service.webp', alt: 'Plated service' },
-  { src: '/design/dessert-table.webp', alt: 'Dessert table' },
-  { src: '/design/grill-station.webp', alt: 'Grill station' },
-  { src: '/design/buffet-setup.webp', alt: 'Buffet setup' },
-]
-
-const galleryItems = computed<GalleryItem[]>(() => props.gallery ?? defaultGallery)
+const galleryItems = computed<GalleryItem[]>(() => props.gallery ?? t.value.gallery)
 const quoteItems = computed<Quote[]>(() => props.quotes ?? t.value.quotes)
 
 const lightboxSrc = ref<string | null>(null)
