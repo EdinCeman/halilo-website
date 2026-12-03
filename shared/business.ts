@@ -7,8 +7,7 @@
  */
 export const business = {
   name: 'Halilo Catering',
-  // Registered legal entity, e.g. "Halilo, catering, Alen Halilović s.p."
-  legalName: '[Registered business name]',
+  legalName: 'HALILO CATERING, Alen Halilović s.p.',
   owner: 'Alen Halilović',
   email: 'catering@halilo.si',
   // NOTE: the site previously showed "+368 70 925 495" — +368 is not a valid
@@ -16,19 +15,20 @@ export const business = {
   phone: '+386 70 925 495',
   phoneHref: 'tel:+38670925495',
   address: {
-    street: '[Street and number]',
-    postalCode: '[Postal code]',
-    city: '[City]',
-    region: 'Obalno-kraška',
+    street: 'Stara cesta 10',
+    postalCode: '1370',
+    city: 'Logatec',
+    region: '',
     country: 'Slovenia',
     countryCode: 'SI',
   },
-  taxNumber: '[Tax number / davčna številka]',
-  registrationNumber: '[Registration number / matična številka]',
+  // davčna številka — not VAT-registered (ni zavezanec za DDV)
+  taxNumber: '14204495',
+  registrationNumber: '9504702000',
   social: {
     instagram: 'https://www.instagram.com/halilo_catering',
     facebook: 'https://www.facebook.com/',
   },
   // Human description of the catchment area (used in copy, not a hard claim).
-  areaServed: 'Slovenian coast & Istria',
+  areaServed: 'Slovenia',
 } as const

@@ -24,9 +24,21 @@ export default defineNuxtConfig({
       { name: 'Cinzel', provider: 'google', weights: [400, 600, 700] },
     ],
   },
+  nitro: {
+    // Pre-compress built assets (brotli + gzip) so the server can serve them
+    // compressed — big transfer-size win for CSS/JS.
+    compressPublicAssets: { gzip: true, brotli: true },
+  },
   routeRules: {
-    // Cache the aggregated Contentful content at the edge; serve stale while
-    // revalidating so published changes appear within a few minutes.
+    // Home: ISR on Vercel — cached static-fast at the edge, revalidated every
+    // 5 minutes so Contentful edits appear without a redeploy.
+    '/': { isr: 60 * 5 },
+    // Legal pages are static content — prerender them at build time.
+    '/privacy': { prerender: true },
+    '/cookies': { prerender: true },
+    '/terms': { prerender: true },
+    '/imprint': { prerender: true },
+    // Cache the aggregated Contentful content; serve stale while revalidating.
     '/api/content': {
       cache: {
         maxAge: 60 * 5,

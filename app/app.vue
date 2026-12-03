@@ -18,12 +18,12 @@ const seo = computed(() =>
     ? {
         title: 'Halilo Catering — catering, dostava hrane in sladice za dogodke',
         description:
-          'Catering za dogodke na slovenski obali: plated večerje, bifeji, žar v živo, dostava hrane in sladke mize. Kuhamo na mestu dogodka. Predlog menija in cena v enem delovnem dnevu.',
+          'Catering za dogodke po Sloveniji: plated večerje, bifeji, žar v živo, dostava hrane in sladke mize. Kuhamo na mestu dogodka. Predlog menija in cena v enem delovnem dnevu.',
       }
     : {
         title: 'Halilo Catering — event catering, food delivery & desserts',
         description:
-          'Full-service event catering on the Slovenian coast: plated dinners, buffets, live grill stations, food delivery and dessert tables, cooked on site. Menu proposal and quote within one working day.',
+          'Full-service event catering across Slovenia: plated dinners, buffets, live grill stations, food delivery and dessert tables, cooked on site. Menu proposal and quote within one working day.',
       },
 )
 
