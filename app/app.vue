@@ -16,12 +16,12 @@ watch(content, (c) => hydrate(c))
 const seo = computed(() =>
   lang.value === 'si'
     ? {
-        title: 'Halilo Catering — catering, dostava hrane in sladice za dogodke',
+        title: 'Halilo Catering — za vaše posebne dogodke',
         description:
           'Catering za dogodke po Sloveniji: plated večerje, bifeji, žar v živo, dostava hrane in sladke mize. Kuhamo na mestu dogodka. Predlog menija in cena v enem delovnem dnevu.',
       }
     : {
-        title: 'Halilo Catering — event catering, food delivery & desserts',
+        title: 'Halilo Catering — for your special events',
         description:
           'Full-service event catering across Slovenia: plated dinners, buffets, live grill stations, food delivery and dessert tables, cooked on site. Menu proposal and quote within one working day.',
       },
@@ -32,7 +32,12 @@ const ogImage = `${siteUrl}/og-image.jpg`
 
 useHead({
   htmlAttrs: { lang: computed(() => (lang.value === 'si' ? 'sl' : 'en')) },
-  link: [{ rel: 'canonical', href: canonical }],
+  link: [
+    { rel: 'canonical', href: canonical },
+    { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+  ],
 })
 
 useSeoMeta({
