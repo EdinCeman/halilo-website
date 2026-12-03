@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@nuxt/ui";
 
 @theme static {
   --font-heading: "Cormorant Garamond", ui-serif, Georgia, serif;
@@ -41,10 +40,6 @@
   --shadow-plate-md: 0 3px 10px color-mix(in srgb, #2d2b2b 16%, transparent);
   --shadow-plate-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
   --shadow-gold: 0 6px 20px rgba(182, 130, 53, 0.3);
-}
-
-:root {
-  --ui-primary: var(--color-gold);
 }
 
 html {

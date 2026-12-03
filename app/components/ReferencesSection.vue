@@ -26,11 +26,11 @@ const titleText = computed(() => props.title ?? t.value.refsTitle)
 const bodyText = computed(() => props.body ?? t.value.refsBody)
 
 const defaultGallery: GalleryItem[] = [
-  { src: '/design/poolside-corner.jpg', alt: 'Poolside food corner' },
-  { src: '/design/plated-service.jpg', alt: 'Plated service' },
-  { src: '/design/dessert-table.jpg', alt: 'Dessert table' },
-  { src: '/design/grill-station.jpg', alt: 'Grill station' },
-  { src: '/design/buffet-setup.jpg', alt: 'Buffet setup' },
+  { src: '/design/poolside-corner.webp', alt: 'Poolside food corner' },
+  { src: '/design/plated-service.webp', alt: 'Plated service' },
+  { src: '/design/dessert-table.webp', alt: 'Dessert table' },
+  { src: '/design/grill-station.webp', alt: 'Grill station' },
+  { src: '/design/buffet-setup.webp', alt: 'Buffet setup' },
 ]
 
 const galleryItems = computed<GalleryItem[]>(() => props.gallery ?? defaultGallery)

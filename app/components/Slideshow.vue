@@ -121,16 +121,21 @@ const itemKey = (item: T, i: number) => (props.keyBy ? props.keyBy(item, i) : i)
       </button>
     </template>
 
-    <div v-if="showDots && total > 1" class="flex justify-center gap-2.5 pt-5">
+    <div v-if="showDots && total > 1" class="flex justify-center gap-1 pt-4">
       <button
         v-for="(_, i) in items"
         :key="i"
         type="button"
-        aria-label="Go to slide"
-        class="h-[9px] w-[9px] cursor-pointer rounded-full border border-[var(--color-gold)] p-0"
-        :style="{ background: i === index ? 'var(--color-gold)' : 'transparent' }"
+        :aria-label="`Go to slide ${i + 1}`"
+        :aria-current="i === index ? 'true' : undefined"
+        class="grid h-6 w-6 cursor-pointer place-items-center rounded-full p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)]"
         @click="goTo(i)"
-      />
+      >
+        <span
+          class="block h-[9px] w-[9px] rounded-full border border-[var(--color-gold)]"
+          :style="{ background: i === index ? 'var(--color-gold)' : 'transparent' }"
+        />
+      </button>
     </div>
   </div>
 </template>

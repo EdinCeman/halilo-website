@@ -25,3 +25,4 @@ logs
 /design/
 .vercel
 .env*
+.asset-originals/

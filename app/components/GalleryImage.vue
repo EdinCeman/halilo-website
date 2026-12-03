@@ -16,6 +16,6 @@ const emit = defineEmits<{ open: [src: string] }>()
     :style="{ aspectRatio }"
     @click="emit('open', src)"
   >
-    <img :src="src" :alt="alt" class="block h-full w-full object-cover" />
+    <img :src="src" :alt="alt" loading="lazy" decoding="async" class="block h-full w-full object-cover" />
   </button>
 </template>

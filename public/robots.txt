@@ -1,2 +1,5 @@
-User-Agent: *
-Disallow:
+# Allow all crawlers, including AI/LLM crawlers (GPTBot, ClaudeBot, PerplexityBot, etc.)
+User-agent: *
+Allow: /
+
+Sitemap: https://halilo-website.vercel.app/sitemap.xml

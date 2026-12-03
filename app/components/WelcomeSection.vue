@@ -40,10 +40,10 @@ const secondaryCta = computed<Cta>(
   () => props.secondary ?? { label: t.value.ctaMore, href: '#services' },
 )
 const main = computed<ImageProp>(
-  () => props.mainImage ?? { src: '/design/plated-service.jpg', alt: '', minHeight: 200 },
+  () => props.mainImage ?? { src: '/design/plated-service.webp', alt: '', minHeight: 200 },
 )
 const secondary = computed<ImageProp>(
-  () => props.secondaryImage ?? { src: '/design/grill-station.jpg', alt: '', minHeight: 96 },
+  () => props.secondaryImage ?? { src: '/design/grill-station.webp', alt: '', minHeight: 96 },
 )
 const statData = computed<Stat>(() => props.stat ?? { value: '10+', label: t.value.statYears })
 </script>

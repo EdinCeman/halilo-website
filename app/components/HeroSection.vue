@@ -17,8 +17,8 @@ interface Props {
 const { t } = useSiteContent()
 
 const props = withDefaults(defineProps<Props>(), {
-  logoSrc: '/design/logo.png',
-  titleImageSrc: '/design/hero-title.png',
+  logoSrc: '/design/logo.webp',
+  titleImageSrc: '/design/hero-title.webp',
   titleImageAlt: 'Halilo Catering',
   videoSrc: '/design/hero-video.mp4',
   scrollTarget: '#welcome',
@@ -67,10 +67,14 @@ onMounted(() => {
     <video
       ref="videoRef"
       :src="videoSrc"
+      poster="/design/hero-poster.webp"
       autoplay
       muted
       loop
       playsinline
+      preload="none"
+      aria-hidden="true"
+      tabindex="-1"
       class="absolute inset-0 h-full w-full object-cover"
       style="filter: saturate(0.72) contrast(0.95) brightness(0.6);"
     />
@@ -82,12 +86,20 @@ onMounted(() => {
       <img
         :src="logoSrc"
         alt=""
+        width="480"
+        height="465"
+        decoding="async"
+        fetchpriority="high"
         class="h-auto"
         style="width: clamp(140px, 22vw, 230px); filter: drop-shadow(0 8px 26px rgba(0,0,0,0.55));"
       />
       <img
         :src="titleImageSrc"
         :alt="titleImageAlt"
+        width="1040"
+        height="200"
+        decoding="async"
+        fetchpriority="high"
         class="h-auto"
         style="width: clamp(260px, 46vw, 520px);"
       />

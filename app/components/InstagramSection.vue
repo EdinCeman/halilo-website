@@ -20,11 +20,11 @@ const handleText = computed(() => props.handle ?? '@halilo_catering')
 const linkHref = computed(() => props.href ?? 'https://www.instagram.com/halilo_catering')
 
 const defaultSlides: Slide[] = [
-  { src: '/design/poolside-corner.jpg', alt: 'Poolside food corner' },
-  { src: '/design/dessert-table.jpg', alt: 'Dessert table' },
-  { src: '/design/buffet-setup.jpg', alt: 'Buffet setup' },
-  { src: '/design/plated-service.jpg', alt: 'Plated service' },
-  { src: '/design/grill-station.jpg', alt: 'Grill station' },
+  { src: '/design/poolside-corner.webp', alt: 'Poolside food corner' },
+  { src: '/design/dessert-table.webp', alt: 'Dessert table' },
+  { src: '/design/buffet-setup.webp', alt: 'Buffet setup' },
+  { src: '/design/plated-service.webp', alt: 'Plated service' },
+  { src: '/design/grill-station.webp', alt: 'Grill station' },
 ]
 
 const items = computed<Slide[]>(() => props.slides ?? defaultSlides)
@@ -50,6 +50,10 @@ const items = computed<Slide[]>(() => props.slides ?? defaultSlides)
             <img
               :src="item.src"
               :alt="item.alt || ''"
+              loading="lazy"
+              decoding="async"
+              width="1400"
+              height="1400"
               class="plate block h-full w-full object-cover"
             />
           </div>

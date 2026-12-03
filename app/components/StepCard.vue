@@ -7,7 +7,7 @@ defineProps<{ step: Step }>()
 <template>
   <div class="flex flex-col gap-3">
     <NumberBadge :value="step.no" size="lg" />
-    <h4 class="m-0 text-[21px]">{{ step.title }}</h4>
+    <h3 class="m-0 text-[21px]">{{ step.title }}</h3>
     <p class="m-0 text-[var(--color-neutral-800)]">{{ step.body }}</p>
   </div>
 </template>

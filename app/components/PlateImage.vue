@@ -32,6 +32,8 @@ const style = computed(() => {
   <img
     :src="src"
     :alt="alt"
+    loading="lazy"
+    decoding="async"
     class="plate block h-full w-full object-cover"
     :class="[rounded ? 'rounded' : '', shadowClass[shadow]]"
     :style="style"

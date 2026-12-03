@@ -16,18 +16,18 @@ interface Props {
   copyright?: string
 }
 
-const { t } = useSiteContent()
+const { t, lang } = useSiteContent()
 
 const props = defineProps<Props>()
 
-const logo = computed(() => props.logoSrc ?? '/design/logo.png')
+const logo = computed(() => props.logoSrc ?? '/design/logo.webp')
 const alt = computed(() => props.logoAlt ?? 'Halilo Catering')
 const blurbText = computed(() => props.blurb ?? t.value.footerBlurb)
 const contactTitle = computed(() => props.contactHeading ?? t.value.footerContact)
 const navTitle = computed(() => props.navHeading ?? t.value.footerNav)
 
 const defaultContact: LinkItem[] = [
-  { href: 'tel:+36870925495', label: '+368 70 925 495' },
+  { href: 'tel:+38670925495', label: '+386 70 925 495' },
   { href: 'mailto:catering@halilo.si', label: 'catering@halilo.si' },
   { href: 'https://www.instagram.com/halilo_catering', label: 'Instagram', external: true },
   { href: 'https://www.facebook.com/', label: 'Facebook', external: true },
@@ -45,6 +45,22 @@ const defaultNav = computed<LinkItem[]>(() => [
 const navItems = computed<LinkItem[]>(() => props.navLinks ?? defaultNav.value)
 
 const copyText = computed(() => props.copyright ?? `© ${new Date().getFullYear()} Halilo Catering`)
+
+const legalLinks = computed<{ href: string; label: string }[]>(() =>
+  lang.value === 'si'
+    ? [
+        { href: '/privacy', label: 'Zasebnost' },
+        { href: '/cookies', label: 'Piškotki' },
+        { href: '/terms', label: 'Pogoji' },
+        { href: '/imprint', label: 'Pravno obvestilo' },
+      ]
+    : [
+        { href: '/privacy', label: 'Privacy' },
+        { href: '/cookies', label: 'Cookies' },
+        { href: '/terms', label: 'Terms' },
+        { href: '/imprint', label: 'Legal notice' },
+      ],
+)
 </script>
 
 <template>
@@ -59,9 +75,9 @@ const copyText = computed(() => props.copyright ?? `© ${new Date().getFullYear(
       </div>
 
       <div class="grid gap-2.5">
-        <h5 class="m-0 mb-1 font-display text-[12px] uppercase tracking-[0.18em] text-[#d3aa64]">
+        <h3 class="m-0 mb-1 font-display text-[12px] uppercase tracking-[0.18em] text-[#d3aa64]">
           {{ contactTitle }}
-        </h5>
+        </h3>
         <a
           v-for="link in contactItems"
           :key="link.href"
@@ -75,9 +91,9 @@ const copyText = computed(() => props.copyright ?? `© ${new Date().getFullYear(
       </div>
 
       <div class="grid gap-2.5">
-        <h5 class="m-0 mb-1 font-display text-[12px] uppercase tracking-[0.18em] text-[#d3aa64]">
+        <h3 class="m-0 mb-1 font-display text-[12px] uppercase tracking-[0.18em] text-[#d3aa64]">
           {{ navTitle }}
-        </h5>
+        </h3>
         <a
           v-for="link in navItems"
           :key="link.href"
@@ -91,10 +107,20 @@ const copyText = computed(() => props.copyright ?? `© ${new Date().getFullYear(
       </div>
     </div>
     <div
-      class="mx-auto mt-10 border-t border-[rgba(211,170,100,0.24)] text-[13px] text-[#8f8a82]"
-      style="max-width: 1120px; padding: 20px clamp(20px, 5vw, 48px) 0;"
+      class="mx-auto mt-10 flex flex-col gap-3 border-t border-[rgba(211,170,100,0.24)] pt-5 text-[13px] text-[#8f8a82] sm:flex-row sm:items-center sm:justify-between"
+      style="max-width: 1120px; padding-inline: clamp(20px, 5vw, 48px);"
     >
-      {{ copyText }}
+      <span>{{ copyText }}</span>
+      <nav class="flex flex-wrap gap-x-4 gap-y-2">
+        <NuxtLink
+          v-for="l in legalLinks"
+          :key="l.href"
+          :to="l.href"
+          class="text-[#8f8a82] no-underline transition-colors hover:text-[#f2efe9]"
+        >
+          {{ l.label }}
+        </NuxtLink>
+      </nav>
     </div>
   </footer>
 </template>

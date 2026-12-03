@@ -17,7 +17,7 @@ const { t, toggleLang } = useSiteContent()
 
 const props = withDefaults(defineProps<Props>(), {
   brand: 'Halilo',
-  logoSrc: '/design/logo.png',
+  logoSrc: '/design/logo.webp',
   orderHref: '#order',
 })
 

@@ -1,0 +1,36 @@
+# Halilo Catering
+
+> Full-service event catering on the Slovenian coast (Istria & the Adriatic coast). We cook on site, serve with a full team, and leave the venue as we found it. Bilingual service in Slovenian and English.
+
+Halilo Catering provides catering for weddings, corporate events, birthdays, private dinners, grand openings and parties. Based in Slovenia, serving the coast and Istria region. Contact: catering@halilo.si, phone +386 70 925 495.
+
+## Services
+
+- **Full catering**: complete service run by our team from setup to cleanup — cooking on site, waiters and bar service, tables, linen, glassware and chafing dishes.
+- **Food delivery**: we cook your selected menu and set up the food corner at your address; equipment collected the next day.
+- **Sweets and desserts**: celebration cakes, cake pops, muffins and styled dessert tables, standalone or alongside any service.
+
+## Menus
+
+Every menu is a starting point and is adapted to the event, dietary needs and season:
+
+- Coastal wedding menu (plated, four courses)
+- Business lunch buffet (buffet, three courses)
+- Grill and barbecue selection (live station)
+- Vegetarian tasting (plated, five courses)
+- Sweet table (dessert display)
+- Cocktail reception (standing service, finger food)
+- Family-style dinner (shared platters)
+- Kids menu (kid-friendly, two courses)
+
+## Occasions covered
+
+Weddings, office/corporate catering and team buildings, birthdays, parties, grand openings, and private dinners.
+
+## Contact & booking
+
+- Website: https://halilo-website.vercel.app
+- Email: catering@halilo.si
+- Phone: +386 70 925 495
+- Instagram: https://www.instagram.com/halilo_catering
+- How to book: send the event date, guest count, location and event type; a menu proposal and quote follow within one working day.
