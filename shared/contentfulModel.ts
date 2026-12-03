@@ -31,8 +31,6 @@ export const TYPE = {
   event: 'event',
   testimonial: 'testimonial',
   menu: 'menu',
-  galleryImage: 'galleryImage',
-  instagramPhoto: 'instagramPhoto',
 } as const
 
 export type ScalarType = 'Symbol' | 'Text'
@@ -85,3 +83,15 @@ export const COPY_SINGLETONS = [
  * Form copy singleton but is handled separately from the scalar fields.
  */
 export const SERVICE_OPTIONS_FIELD = 'serviceOptions' as const
+
+/**
+ * Image-list fields on the Section copy singleton: the References gallery and
+ * the "More from our kitchen" (Instagram) images are picked here, alongside the
+ * section text — rather than as separate entries. Each is a "Media, many files"
+ * field (array of Asset links). Alt text comes from each asset's title.
+ */
+export const GALLERY_FIELD = 'referencesImages' as const
+export const INSTAGRAM_FIELD = 'instagramImages' as const
+
+/** Deprecated content types removed by cf:setup (superseded by the fields above). */
+export const DEPRECATED_TYPES = ['galleryImage', 'instagramPhoto'] as const

@@ -6,6 +6,8 @@ import {
   TYPE,
   COPY_SINGLETONS,
   SERVICE_OPTIONS_FIELD,
+  GALLERY_FIELD,
+  INSTAGRAM_FIELD,
 } from '~~/shared/contentfulModel'
 
 export type SiteContent = Partial<Record<Lang, Partial<Copy>>>
@@ -38,6 +40,27 @@ async function loadSiteContent(): Promise<SiteContent | null> {
     if (value !== undefined && value !== null) (out[lang] as Copy)[key] = value
   }
 
+  // Resolve a Contentful asset (as returned with all locales) to a URL / alt.
+  const urlFromAsset = (asset: any, code: string): string => {
+    const fileField = asset?.fields?.file
+    if (!fileField) return ''
+    // The asset's `file` may be locale-keyed (all-locales fetch) or flat.
+    const file = fileField.url ? fileField : loc<any>(fileField, code)
+    const u = file?.url
+    return u ? (u.startsWith('//') ? `https:${u}` : u) : ''
+  }
+  const altFromAsset = (asset: any, code: string): string => {
+    const t = asset?.fields?.title
+    if (!t) return ''
+    return typeof t === 'string' ? t : loc<string>(t, code) ?? ''
+  }
+  const assetUrl = (field: LocalizedField, code: string): string => urlFromAsset(loc<any>(field, code), code)
+  // A "Media, many" field → array of { src, alt }.
+  const toPhotos = (arrField: LocalizedField, code: string) =>
+    (loc<any[]>(arrField, code) ?? [])
+      .map((a) => ({ src: urlFromAsset(a, code), alt: altFromAsset(a, code) }))
+      .filter((p) => p.src)
+
   // --- Copy singletons (nav/section/form) ---
   for (const group of COPY_SINGLETONS) {
     const res = await client.withAllLocales.getEntries({ content_type: group.type, limit: 1 })
@@ -50,6 +73,12 @@ async function loadSiteContent(): Promise<SiteContent | null> {
       if (group.type === TYPE.formCopy) {
         assign(lang, 'serviceOptions', loc<string[]>(fields[SERVICE_OPTIONS_FIELD], code))
       }
+      if (group.type === TYPE.sectionCopy) {
+        const g = toPhotos(fields[GALLERY_FIELD], code)
+        if (g.length) assign(lang, 'gallery', g)
+        const ig = toPhotos(fields[INSTAGRAM_FIELD], code)
+        if (ig.length) assign(lang, 'instagram', ig)
+      }
     }
   }
 
@@ -57,26 +86,13 @@ async function loadSiteContent(): Promise<SiteContent | null> {
   const collection = (type: string) =>
     client.withAllLocales.getEntries({ content_type: type, order: ['fields.order'] as any, limit: 200 })
 
-  const [services, steps, events, testimonials, menus, galleryImgs, instaPhotos] = await Promise.all([
+  const [services, steps, events, testimonials, menus] = await Promise.all([
     collection(TYPE.service),
     collection(TYPE.step),
     collection(TYPE.event),
     collection(TYPE.testimonial),
     collection(TYPE.menu),
-    collection(TYPE.galleryImage),
-    collection(TYPE.instagramPhoto),
   ])
-
-  const assetUrl = (field: LocalizedField, code: string): string => {
-    const img = loc<any>(field, code)
-    const fileField = img?.fields?.file
-    if (!fileField) return ''
-    // The linked asset's `file` may be locale-keyed (all-locales fetch) or flat.
-    const file = fileField.url ? fileField : loc<any>(fileField, code)
-    const u = file?.url
-    if (!u) return ''
-    return u.startsWith('//') ? `https:${u}` : u
-  }
 
   for (const lang of LANGS) {
     const code = LOCALE_BY_LANG[lang]
@@ -122,15 +138,6 @@ async function loadSiteContent(): Promise<SiteContent | null> {
       return menu
     })
     if (menuItems.length) assign(lang, 'menus', menuItems)
-
-    const toPhotos = (res: any) =>
-      res.items
-        .map((it: any) => ({ src: assetUrl(it.fields.image, code), alt: loc<string>(it.fields.alt, code) ?? '' }))
-        .filter((p: { src: string }) => p.src)
-    const galleryItems = toPhotos(galleryImgs)
-    if (galleryItems.length) assign(lang, 'gallery', galleryItems)
-    const instaItems = toPhotos(instaPhotos)
-    if (instaItems.length) assign(lang, 'instagram', instaItems)
   }
 
   return out

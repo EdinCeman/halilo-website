@@ -12,6 +12,9 @@ import {
   TYPE,
   COPY_SINGLETONS,
   SERVICE_OPTIONS_FIELD,
+  GALLERY_FIELD,
+  INSTAGRAM_FIELD,
+  DEPRECATED_TYPES,
 } from '../shared/contentfulModel'
 
 type FieldOpts = { localized?: boolean; required?: boolean }
@@ -36,6 +39,9 @@ const int = (id: string) => ({ id, name: label(id), type: 'Integer', localized: 
 const assetLink = (id: string, o: FieldOpts = {}) => ({
   id, name: label(id), type: 'Link', linkType: 'Asset', localized: o.localized ?? true, required: o.required ?? false,
 })
+const assetArray = (id: string, o: FieldOpts = {}) => ({
+  id, name: label(id), type: 'Array', localized: o.localized ?? false, items: { type: 'Link', linkType: 'Asset' },
+})
 
 const contentTypes = [
   // --- Copy singletons ---
@@ -47,6 +53,9 @@ const contentTypes = [
       sym('internalName', { localized: false }),
       ...g.fields.map((f) => (f.type === 'Text' ? txt(f.key) : sym(f.key))),
       ...(g.type === TYPE.formCopy ? [list(SERVICE_OPTIONS_FIELD)] : []),
+      ...(g.type === TYPE.sectionCopy
+        ? [assetArray(GALLERY_FIELD), assetArray(INSTAGRAM_FIELD)]
+        : []),
     ],
   })),
   // --- Collections ---
@@ -73,18 +82,37 @@ const contentTypes = [
       txt('description'), list('courses'), list('tags'), assetLink('image'), int('order'),
     ],
   },
-  {
-    id: TYPE.galleryImage, name: 'Gallery image', displayField: 'alt',
-    fields: [sym('alt'), assetLink('image', { required: true, localized: false }), int('order')],
-  },
-  {
-    id: TYPE.instagramPhoto, name: 'Instagram photo', displayField: 'alt',
-    fields: [sym('alt'), assetLink('image', { required: true, localized: false }), int('order')],
-  },
 ]
 
 async function run() {
   const env = await connect()
+
+  // --- Remove deprecated content types (now folded into sectionCopy fields) ---
+  for (const id of DEPRECATED_TYPES) {
+    let ct: any = null
+    try {
+      ct = await env.getContentType(id)
+    } catch {
+      ct = null
+    }
+    if (!ct) continue
+    const entries = await env.getEntries({ content_type: id, limit: 200 })
+    for (const e of entries.items) {
+      try {
+        await e.unpublish()
+      } catch {
+        /* already a draft */
+      }
+      await e.delete()
+    }
+    try {
+      await ct.unpublish()
+    } catch {
+      /* already a draft */
+    }
+    await ct.delete()
+    console.log(`Removed deprecated content type: ${id}`)
+  }
 
   // --- Locales ---
   const locales = await env.getLocales()

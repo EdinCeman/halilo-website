@@ -1,8 +1,8 @@
 /**
- * Uploads the gallery / Instagram images to Contentful as assets, creates the
- * galleryImage + instagramPhoto entries, and updates the (renamed) course
- * heading field. Targeted — it does NOT touch the other copy/menus entries, so
- * manual edits in Contentful are preserved.
+ * Uploads the gallery / Instagram images to Contentful as assets and sets them
+ * on the Section copy singleton's image-list fields (referencesImages,
+ * instagramImages), plus the renamed course heading. Targeted — it does not
+ * recreate the other copy/menu entries, so manual edits are preserved.
  *
  * Run AFTER cf:setup, with:  pnpm cf:media
  */
@@ -11,11 +11,18 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { connect } from './_client'
 import { copy } from '../shared/siteContent'
-import { LOCALE_DEFAULT as DEF, LOCALE_SL as SL, TYPE } from '../shared/contentfulModel'
+import {
+  LOCALE_DEFAULT as DEF,
+  LOCALE_SL as SL,
+  TYPE,
+  GALLERY_FIELD,
+  INSTAGRAM_FIELD,
+} from '../shared/contentfulModel'
 
 const PUBLIC = path.resolve(process.cwd(), 'public')
 
-// The five source images, each uploaded once with a stable asset id.
+// The five source images, each uploaded once with a stable asset id. The alt
+// text on the site comes from each asset's title.
 const ASSET_ID_BY_SRC: Record<string, { id: string; title: string }> = {
   '/design/poolside-corner.webp': { id: 'photo-poolside', title: 'Poolside food corner' },
   '/design/plated-service.webp': { id: 'photo-plated', title: 'Plated service' },
@@ -30,7 +37,14 @@ function both(en: unknown, si?: unknown) {
   if (si != null && si !== '') o[SL] = si
   return o
 }
-const assetLink = (id: string) => ({ [DEF]: { sys: { type: 'Link', linkType: 'Asset', id } } })
+const assetRef = (id: string) => ({ sys: { type: 'Link', linkType: 'Asset', id } })
+
+function linksFor(photos: { src: string }[]) {
+  return photos
+    .map((p) => ASSET_ID_BY_SRC[p.src])
+    .filter((a): a is { id: string; title: string } => Boolean(a))
+    .map((a) => assetRef(a.id))
+}
 
 async function upsertAsset(env: any, id: string, relPath: string, title: string) {
   try {
@@ -58,23 +72,6 @@ async function upsertAsset(env: any, id: string, relPath: string, title: string)
   return asset
 }
 
-async function upsertEntry(env: any, ctId: string, id: string, fields: any) {
-  let e: any = null
-  try {
-    e = await env.getEntry(id)
-  } catch {
-    /* create */
-  }
-  if (e) {
-    e.fields = fields
-    e = await e.update()
-  } else {
-    e = await env.createEntryWithId(ctId, id, { fields })
-  }
-  await e.publish()
-  console.log(`  published ${ctId}/${id}`)
-}
-
 async function run() {
   const env = await connect()
 
@@ -83,42 +80,14 @@ async function run() {
     await upsertAsset(env, meta.id, src, meta.title)
   }
 
-  console.log('Creating gallery images...')
-  for (let i = 0; i < copy.en.gallery.length; i++) {
-    const en = copy.en.gallery[i]
-    const si = copy.si.gallery[i]
-    const asset = ASSET_ID_BY_SRC[en.src]
-    if (!asset) continue
-    await upsertEntry(env, TYPE.galleryImage, `gallery-${i}`, {
-      alt: both(en.alt, si?.alt),
-      image: assetLink(asset.id),
-      order: { [DEF]: i },
-    })
-  }
-
-  console.log('Creating Instagram photos...')
-  for (let i = 0; i < copy.en.instagram.length; i++) {
-    const en = copy.en.instagram[i]
-    const si = copy.si.instagram[i]
-    const asset = ASSET_ID_BY_SRC[en.src]
-    if (!asset) continue
-    await upsertEntry(env, TYPE.instagramPhoto, `instagram-${i}`, {
-      alt: both(en.alt, si?.alt),
-      image: assetLink(asset.id),
-      order: { [DEF]: i },
-    })
-  }
-
-  console.log('Updating renamed course heading...')
-  try {
-    let sc = await env.getEntry(TYPE.sectionCopy)
-    sc.fields.menusCourseHeading = both(copy.en.menusCourseHeading, copy.si.menusCourseHeading)
-    sc = await sc.update()
-    await sc.publish()
-    console.log('  sectionCopy.menusCourseHeading updated')
-  } catch (e: any) {
-    console.warn('  skipped course heading update:', e?.message)
-  }
+  console.log('Setting images + heading on the Section copy entry...')
+  let sc = await env.getEntry(TYPE.sectionCopy)
+  sc.fields[GALLERY_FIELD] = { [DEF]: linksFor(copy.en.gallery) }
+  sc.fields[INSTAGRAM_FIELD] = { [DEF]: linksFor(copy.en.instagram) }
+  sc.fields.menusCourseHeading = both(copy.en.menusCourseHeading, copy.si.menusCourseHeading)
+  sc = await sc.update()
+  await sc.publish()
+  console.log('  sectionCopy updated: referencesImages, instagramImages, menusCourseHeading')
 
   console.log('\nMedia seed complete.\n')
 }
