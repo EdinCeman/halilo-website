@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-heading: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-body: "Lora", ui-serif, Georgia, serif;
+  --font-display: "Cinzel", "Cormorant Garamond", ui-serif, serif;
+
+  --color-ink: #201f1d;
+  --color-canvas: #f3f2f2;
+  --color-canvas-2: #eae9e9;
+  --color-obsidian: #0d0d0c;
+  --color-obsidian-2: #0b0b0a;
+  --color-divider: rgba(32, 31, 29, 0.16);
+
+  --color-gold: #b68235;
+  --color-gold-2: #ac803e;
+  --color-gold-soft: #d3aa64;
+
+  --color-gold-100: #fff3e4;
+  --color-gold-200: #ffe3bf;
+  --color-gold-300: #facb8d;
+  --color-gold-400: #e1ad66;
+  --color-gold-500: #c28d41;
+  --color-gold-600: #a06f24;
+  --color-gold-700: #7d5411;
+  --color-gold-800: #5a3b0a;
+  --color-gold-900: #3a270d;
+
+  --color-neutral-100: #f8f4f4;
+  --color-neutral-200: #eae7e7;
+  --color-neutral-300: #d7d3d3;
+  --color-neutral-400: #bab6b6;
+  --color-neutral-500: #9b9797;
+  --color-neutral-600: #7d7979;
+  --color-neutral-700: #605d5d;
+  --color-neutral-800: #444141;
+  --color-neutral-900: #2d2b2b;
+
+  --shadow-plate-sm: 0 1px 2px color-mix(in srgb, #2d2b2b 14%, transparent);
+  --shadow-plate-md: 0 3px 10px color-mix(in srgb, #2d2b2b 16%, transparent);
+  --shadow-plate-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
+  --shadow-gold: 0 6px 20px rgba(182, 130, 53, 0.3);
+}
+
+:root {
+  --ui-primary: var(--color-gold);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.72;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-gold) 30%, transparent);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.gold-shine {
+  background: linear-gradient(100deg, #8a5f1c 0%, #c99b52 22%, #f6e5bb 46%, #c99b52 70%, #8a5f1c 100%);
+  background-size: 220% 100%;
+  animation: gold-shine 7s ease-in-out infinite;
+}
+
+@keyframes gold-shine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes hl-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hl-rise {
+  animation: hl-rise 900ms ease-out both;
+}
+
+.plate {
+  filter: sepia(0.22) saturate(0.82) contrast(1.05);
+  box-sizing: border-box;
+  border: 6px solid var(--color-canvas-2);
+  outline: 1px solid var(--color-divider);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Form controls fill their grid track and can shrink below their intrinsic size.
+   Without this, inputs (~150px) and textareas (~380px) overflow narrow columns. */
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+form label,
+form > div {
+  min-width: 0;
+}
