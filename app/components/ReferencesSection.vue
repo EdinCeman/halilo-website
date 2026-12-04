@@ -56,10 +56,11 @@ const lightboxSrc = ref<string | null>(null)
           :items="quoteItems"
           tone="onDark"
           :autoplay-ms="quoteAutoplayMs"
+          :show-arrows="false"
           :key-by="(q) => q.who"
         >
           <template #default="{ item }">
-            <div class="px-2 pb-2">
+            <div class="px-1 pb-1">
               <QuoteCard :quote="item" />
             </div>
           </template>

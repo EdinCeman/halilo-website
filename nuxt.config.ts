@@ -25,7 +25,7 @@ export default defineNuxtConfig({
     // Only the weights/styles actually used in the UI (400/600/700, no italics).
     families: [
       { name: 'Cormorant Garamond', provider: 'google', weights: [400, 600, 700] },
-      { name: 'Lora', provider: 'google', weights: [400, 600, 700], styles: ['normal'] },
+      { name: 'Lora', provider: 'google', weights: [400, 600, 700], styles: ['normal', 'italic'] },
       { name: 'Cinzel', provider: 'google', weights: [400, 600, 700] },
     ],
   },
