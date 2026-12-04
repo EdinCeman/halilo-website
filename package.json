@@ -12,7 +12,8 @@
     "cf:apikey": "tsx scripts/contentful-apikey.ts",
     "cf:seed": "tsx scripts/contentful-seed.ts",
     "cf:media": "tsx scripts/contentful-seed-media.ts",
-    "cf:menus": "tsx scripts/contentful-reseed-menus.ts"
+    "cf:menus": "tsx scripts/contentful-reseed-menus.ts",
+    "cf:se": "tsx scripts/contentful-reseed-services-events.ts"
   },
   "dependencies": {
     "@nuxt/fonts": "^0.14.0",

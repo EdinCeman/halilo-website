@@ -117,7 +117,7 @@ export const copy: Record<Lang, Copy> = {
       'From a plated wedding dinner to a food corner set up at your address, we cook on site, serve with a full team and leave the space exactly as we found it.',
     statYears: 'Years of events',
     servicesKicker: 'What we do',
-    servicesTitle: 'Three ways to be served',
+    servicesTitle: 'Four ways to be served',
     servicesBody:
       'Pick the level of service your event needs — we handle the rest, from menu design to the last plate cleared.',
     stepsTitle: 'How it works',
@@ -161,7 +161,7 @@ export const copy: Record<Lang, Copy> = {
       {
         no: '01',
         title: 'Full catering',
-        body: 'The complete service, run by our team from setup to cleanup.',
+        body: 'The complete savoury service, run by our team from setup to cleanup.',
         points: [
           'Cooking on site',
           'Waiters and bar service',
@@ -171,7 +171,7 @@ export const copy: Record<Lang, Copy> = {
       {
         no: '02',
         title: 'Food delivery',
-        body: 'We cook your selected menu and set up the food corner at your address.',
+        body: 'We cook your selected savoury menu and set up the food corner at your address.',
         points: [
           'Menu agreed in advance',
           'Delivered hot and arranged on site',
@@ -180,9 +180,23 @@ export const copy: Record<Lang, Copy> = {
       },
       {
         no: '03',
-        title: 'Sweets and desserts',
-        body: 'An optional dessert table, on its own or alongside any service.',
-        points: ['Celebration cakes', 'Cake pops and muffins', 'Dessert table styling'],
+        title: 'Full catering with sweets & desserts',
+        body: 'Our full on-site service, finished with a styled dessert table.',
+        points: [
+          'Everything in full catering',
+          'Celebration cakes and dessert table',
+          'Cake pops, muffins and sweets',
+        ],
+      },
+      {
+        no: '04',
+        title: 'Food delivery with sweets & desserts',
+        body: 'Your delivered menu, plus a selection of sweets and desserts.',
+        points: [
+          'Everything in food delivery',
+          'Celebration cakes and sweet table',
+          'Cake pops, muffins and pastries',
+        ],
       },
     ],
     steps: [
@@ -208,7 +222,10 @@ export const copy: Record<Lang, Copy> = {
       { title: 'Birthdays', body: 'From family lunches to milestone parties.' },
       { title: 'Parties', body: 'Food corners and finger food for evening events.' },
       { title: 'Grand openings', body: 'Standing receptions that keep guests moving.' },
+      { title: 'Public events', body: 'Catering for schools, institutions and larger public gatherings.' },
       { title: 'Private dinners', body: 'A chef and service team at your own table.' },
+      { title: 'Prom nights', body: 'Catering for graduation balls and school proms.' },
+      { title: 'Custom events', body: 'Something else in mind? We sit down with you and plan the food and setup for any occasion — commemorations, funerals and more.' },
     ],
     quotes: [
       {
@@ -224,7 +241,7 @@ export const copy: Record<Lang, Copy> = {
         who: 'Placeholder — 40th birthday',
       },
     ],
-    serviceOptions: ['Full catering', 'Food delivery', 'Sweets and desserts', 'Not sure yet'],
+    serviceOptions: ['Full catering', 'Food delivery', 'Full catering with sweets & desserts', 'Food delivery with sweets & desserts', 'Not sure yet'],
     menus: [
       {
         slug: 'halal',
@@ -376,7 +393,7 @@ export const copy: Record<Lang, Copy> = {
       'Od poročne večerje do postavljenega kotička s hrano na vašem naslovu — kuhamo na mestu dogodka, strežemo s celotno ekipo in prostor zapustimo takšen, kot smo ga našli.',
     statYears: 'Let dogodkov',
     servicesKicker: 'Kaj počnemo',
-    servicesTitle: 'Trije načini strežbe',
+    servicesTitle: 'Štirje načini strežbe',
     servicesBody:
       'Izberite raven storitve, ki jo vaš dogodek potrebuje — za vse ostalo poskrbimo mi, od sestave menija do pospravljenega prostora.',
     stepsTitle: 'Kako poteka',
@@ -419,7 +436,7 @@ export const copy: Record<Lang, Copy> = {
       {
         no: '01',
         title: 'Celoten catering',
-        body: 'Popolna storitev, ki jo naša ekipa vodi od postavitve do pospravljanja.',
+        body: 'Popolna slana storitev, ki jo naša ekipa vodi od postavitve do pospravljanja.',
         points: [
           'Kuhanje na mestu dogodka',
           'Natakarji in strežba pijače',
@@ -429,7 +446,7 @@ export const copy: Record<Lang, Copy> = {
       {
         no: '02',
         title: 'Dostava hrane',
-        body: 'Skuhamo izbrani meni in na vašem naslovu postavimo kotiček s hrano.',
+        body: 'Skuhamo izbrani slani meni in na vašem naslovu postavimo kotiček s hrano.',
         points: [
           'Meni dogovorjen vnaprej',
           'Dostavljeno toplo in postavljeno na mestu',
@@ -438,9 +455,23 @@ export const copy: Record<Lang, Copy> = {
       },
       {
         no: '03',
-        title: 'Sladice',
-        body: 'Neobvezna sladka miza, samostojno ali ob katerikoli storitvi.',
-        points: ['Torte za praznovanja', 'Cake pops in mafini', 'Postavitev sladke mize'],
+        title: 'Celoten catering s sladicami',
+        body: 'Naša celotna storitev na lokaciji, zaključena s sladko mizo.',
+        points: [
+          'Vse iz celotnega cateringa',
+          'Torte in sladka miza',
+          'Cake pops, mafini in sladice',
+        ],
+      },
+      {
+        no: '04',
+        title: 'Dostava hrane s sladicami',
+        body: 'Vaš dostavljeni meni z izborom sladic.',
+        points: [
+          'Vse iz dostave hrane',
+          'Torte in sladka miza',
+          'Cake pops, mafini in pecivo',
+        ],
       },
     ],
     steps: [
@@ -461,15 +492,15 @@ export const copy: Record<Lang, Copy> = {
       },
     ],
     events: [
-      {
-        title: 'Catering za podjetja',
-        body: 'Na lokaciji za teambuildinge, otvoritve in dneve podjetja.',
-      },
+      { title: 'Catering za podjetja', body: 'Na lokaciji za teambuildinge, otvoritve in dneve podjetja.' },
       { title: 'Poroke', body: 'Večerje s celotno strežbo in barom.' },
       { title: 'Rojstni dnevi', body: 'Od družinskih kosil do okroglih obletnic.' },
       { title: 'Zabave', body: 'Kotički s hrano in prigrizki za večerne dogodke.' },
       { title: 'Otvoritve', body: 'Stoječi sprejemi, ki ohranjajo gibanje gostov.' },
+      { title: 'Javni dogodki', body: 'Catering za šole, ustanove in večje javne dogodke.' },
       { title: 'Zasebne večerje', body: 'Kuhar in strežba za vašo lastno mizo.' },
+      { title: 'Maturantski plesi', body: 'Catering za maturantske plese in šolske prireditve.' },
+      { title: 'Dogodki po meri', body: 'Imate v mislih kaj drugega? Skupaj se usedemo in načrtujemo hrano ter postavitev za vsako priložnost — žalne slovesnosti, pogrebi in drugo.' },
     ],
     quotes: [
       {
@@ -485,7 +516,7 @@ export const copy: Record<Lang, Copy> = {
         who: 'Nadomestno besedilo — 40. rojstni dan',
       },
     ],
-    serviceOptions: ['Celoten catering', 'Dostava hrane', 'Sladice', 'Še ne vem'],
+    serviceOptions: ['Celoten catering', 'Dostava hrane', 'Celoten catering s sladicami', 'Dostava hrane s sladicami', 'Še ne vem'],
     menus: [
       {
         slug: 'halal',
