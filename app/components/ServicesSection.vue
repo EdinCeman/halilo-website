@@ -34,10 +34,7 @@ const cta = computed(() => props.ctaLabel ?? t.value.ctaOrderShort)
         {{ bodyText }}
       </p>
 
-      <div
-        class="grid gap-6"
-        style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));"
-      >
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <ServiceCard
           v-for="service in items"
           :key="service.no"
