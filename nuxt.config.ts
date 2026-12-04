@@ -35,9 +35,9 @@ export default defineNuxtConfig({
     compressPublicAssets: { gzip: true, brotli: true },
   },
   routeRules: {
-    // Home: ISR on Vercel — cached static-fast at the edge, revalidated every
-    // 5 minutes so Contentful edits appear without a redeploy.
-    '/': { isr: 60 * 5 },
+    // Home is rendered per request so the language cookie is honoured on the
+    // server (no wrong-language flash). Contentful data is still cached in the
+    // /api/content handler below, so this stays fast.
     // Legal pages are static content — prerender them at build time.
     '/privacy': { prerender: true },
     '/cookies': { prerender: true },

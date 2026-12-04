@@ -14,7 +14,14 @@ type RemoteContent = Partial<Record<Lang, Partial<Copy>>>
  * When Contentful returns content, `hydrate()` layers it on top per locale.
  */
 export function useSiteContent() {
-  const activeLang = useState<Lang>('site-lang', () => 'en')
+  // Language is stored in a cookie so it is known on the server too (no
+  // wrong-language flash) and persists across refreshes. Default: Slovenian.
+  const activeLang = useCookie<Lang>('halilo-lang', {
+    default: () => 'si',
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: 'lax',
+    path: '/',
+  })
   const remote = useState<RemoteContent | null>('site-content', () => null)
 
   const t = computed<Copy>(() => {

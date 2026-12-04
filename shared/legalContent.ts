@@ -134,9 +134,9 @@ export const legal: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: 'What we store',
           body: [
-            'We only use essential, functional storage kept in your own browser (local storage), not shared with anyone:',
-            '- your language preference (English or Slovenian)',
-            '- a note that you have seen the cookie notice, so we do not show it again',
+            'We only use essential, functional storage kept in your own browser, not shared with anyone:',
+            '- a small cookie that remembers your chosen language (Slovenian or English)',
+            '- a note in your browser (local storage) that you have seen this cookie notice, so we do not show it again',
             'Web fonts are served from our own domain, so no font provider sets cookies.',
           ],
         },
@@ -312,9 +312,9 @@ export const legal: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: 'Kaj shranjujemo',
           body: [
-            'Uporabljamo le nujno, funkcionalno shrambo v vašem brskalniku (lokalna shramba), ki je ne delimo z nikomer:',
-            '- vašo izbiro jezika (slovenščina ali angleščina)',
-            '- zabeležko, da ste videli obvestilo o piškotkih, da ga ne prikazujemo znova',
+            'Uporabljamo le nujno, funkcionalno shrambo v vašem brskalniku, ki je ne delimo z nikomer:',
+            '- majhen piškotek, ki si zapomni izbrani jezik (slovenščina ali angleščina)',
+            '- zabeležko v brskalniku (lokalna shramba), da ste videli to obvestilo o piškotkih, da ga ne prikazujemo znova',
             'Spletne pisave strežemo z lastne domene, zato noben ponudnik pisav ne nastavlja piškotkov.',
           ],
         },
