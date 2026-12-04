@@ -7,6 +7,8 @@ interface Props<T> {
   showArrows?: boolean
   showDots?: boolean
   arrowPosition?: 'inside' | 'outside'
+  /** Render arrows in the control row below, flanking the dots (no overlap). */
+  arrowsBelow?: boolean
   keyBy?: (item: T, index: number) => string | number
 }
 
@@ -17,6 +19,7 @@ const props = withDefaults(defineProps<Props<T>>(), {
   showArrows: true,
   showDots: true,
   arrowPosition: 'inside',
+  arrowsBelow: false,
 })
 
 const index = ref(0)
@@ -96,7 +99,7 @@ const itemKey = (item: T, i: number) => (props.keyBy ? props.keyBy(item, i) : i)
       </div>
     </div>
 
-    <template v-if="showArrows && total > 1">
+    <template v-if="showArrows && !arrowsBelow && total > 1">
       <button
         type="button"
         aria-label="Previous"
@@ -121,20 +124,49 @@ const itemKey = (item: T, i: number) => (props.keyBy ? props.keyBy(item, i) : i)
       </button>
     </template>
 
-    <div v-if="showDots && total > 1" class="flex justify-center gap-1 pt-4">
+    <div
+      v-if="(showDots || (showArrows && arrowsBelow)) && total > 1"
+      class="flex items-center justify-center gap-4 pt-6"
+    >
       <button
-        v-for="(_, i) in items"
-        :key="i"
+        v-if="showArrows && arrowsBelow"
         type="button"
-        :aria-label="`Go to slide ${i + 1}`"
-        :aria-current="i === index ? 'true' : undefined"
-        class="grid h-6 w-6 cursor-pointer place-items-center rounded-full p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)]"
-        @click="goTo(i)"
+        aria-label="Previous"
+        :disabled="!canPrev"
+        class="grid h-10 w-10 cursor-pointer place-items-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+        :class="arrowClasses"
+        @click="step(-1)"
       >
-        <span
-          class="block h-[9px] w-[9px] rounded-full border border-[var(--color-gold)]"
-          :style="{ background: i === index ? 'var(--color-gold)' : 'transparent' }"
-        />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+      </button>
+
+      <div v-if="showDots" class="flex items-center gap-1">
+        <button
+          v-for="(_, i) in items"
+          :key="i"
+          type="button"
+          :aria-label="`Go to slide ${i + 1}`"
+          :aria-current="i === index ? 'true' : undefined"
+          class="grid h-6 w-6 cursor-pointer place-items-center rounded-full p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-gold)]"
+          @click="goTo(i)"
+        >
+          <span
+            class="block h-[9px] w-[9px] rounded-full border border-[var(--color-gold)]"
+            :style="{ background: i === index ? 'var(--color-gold)' : 'transparent' }"
+          />
+        </button>
+      </div>
+
+      <button
+        v-if="showArrows && arrowsBelow"
+        type="button"
+        aria-label="Next"
+        :disabled="!canNext"
+        class="grid h-10 w-10 cursor-pointer place-items-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+        :class="arrowClasses"
+        @click="step(1)"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
       </button>
     </div>
   </div>

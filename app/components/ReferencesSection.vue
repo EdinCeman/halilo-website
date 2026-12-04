@@ -56,7 +56,7 @@ const lightboxSrc = ref<string | null>(null)
           :items="quoteItems"
           tone="onDark"
           :autoplay-ms="quoteAutoplayMs"
-          :show-arrows="false"
+          :arrows-below="true"
           :key-by="(q) => q.who"
         >
           <template #default="{ item }">
