@@ -116,10 +116,22 @@ onMounted(() => {
     <a
       :href="scrollTarget"
       aria-label="scroll"
-      class="absolute left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-[rgba(211,170,100,0.5)] text-[18px] text-[#d3aa64] no-underline transition-colors hover:bg-[rgba(211,170,100,0.14)]"
+      class="absolute left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-[rgba(211,170,100,0.5)] text-[#d3aa64] no-underline transition-colors hover:bg-[rgba(211,170,100,0.14)]"
       style="bottom: 26px;"
     >
-      ↓
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M19 12l-7 7-7-7" />
+      </svg>
     </a>
   </section>
 </template>
